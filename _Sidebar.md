@@ -1,5 +1,5 @@
 * **Primeiros Passos**
-  * [Baixando e configurando projeto de integração](https://github.com/DeboraEngelmann/helloworld_from_jason/wiki/baixando-e-configurando-projeto-de-integração)
+  * [Baixando e configurando projeto de integração](https://github.com/DeboraEngelmann/helloworld_from_jason/wiki/baixando-e-configurando-projeto-de-integracao)
 * **Testando Localmente**
   * [Postman](https://github.com/DeboraEngelmann/helloworld_from_jason/wiki/testando-projeto-localmente-com-o-postman)
   * [Pagekite](https://github.com/DeboraEngelmann/helloworld_from_jason/wiki/testando-projeto-localmente-com-o-pagekite)
