@@ -7,6 +7,7 @@
 * **Deploy**
   * [Criando imagem Docker](https://github.com/DeboraEngelmann/helloworld_from_jason/wiki/imagem_docker)
   * [Configurando projeto GCP e subindo aplicação](https://github.com/DeboraEngelmann/helloworld_from_jason/wiki/gcp)
-* **Dialog Flow**
+* **Dialogflow**
   * [Criando intenção e configurando fulfillment no Dialogflow](https://github.com/DeboraEngelmann/helloworld_from_jason/wiki/dialogflow_intencao)
-  * [Incluindo a integração no seu projeto JaCaMo existente](https://github.com/DeboraEngelmann/helloworld_from_jason/wiki/dialogflow_projeto_existente)
+* **Projetos Existentes**
+  * [Incluindo a integração no seu projeto JaCaMo](https://github.com/DeboraEngelmann/helloworld_from_jason/wiki/dialogflow_projeto_existente)
