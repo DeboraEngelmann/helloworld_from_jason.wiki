@@ -4,7 +4,7 @@ Na sua direita você encontrará os tópicos abordados por aqui.
 
 Você precisará ter instalado em seu computador:
 * Git
-* Java SE 8
+* Java 11
 * Eclipse - Oxygen ou superior
 * JaCaMo
 * Gradle
