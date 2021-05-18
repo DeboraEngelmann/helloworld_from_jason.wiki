@@ -1,21 +1,21 @@
-# Testando projeto localmente com o Postman
+# Testing project locally with Postman
 
-Abra o projeto no terminal
+Open the project in the terminal
 
 ![](resources/img/menuTerminal.png)
 
-Caso prefira, pode abrir outro terminal e navegar até a pasta do projeto.
+If you prefer, you can open another terminal and navigate to the project folder.
 
-Rode o comando `gradle build` e logo após, `gradle run`. Isso pode levar algum tempo.
+Run the command `gradle build` and right after, `gradle run`. This may take some time.
 
 ![](resources/img/comandos.png)
 
-O `MAS Console` será aberto. Copie o endereço em que o `JaCaMo Rest API` está rodando (caso esteja aparecendo 0.0.0.0:8080 utilize o endereço http://localhost:8080/).
+The `MAS Console` will be open. Copy the address where the `JaCaMo Rest API` it's running (if 0.0.0.0:8080 is showing, use the address http://localhost:8080/).
 
 ![](resources/img/masConsole.png)
 
-Abra o `Postman` em `create a request` selecione o tipo `POST` e cole o endereço do `JaCaMo Rest API` na barra de endereço. 
-Na aba `Body` selecione o tipo `raw` e arquivo do tipo `JSON`, e cole o seguinte código no corpo da requisição:
+Open the `Postman` in `create a request` select type `POST` and paste the address of the `JaCaMo Rest API` in the address bar. 
+In page `Body` select type `raw` and type file `JSON`, and paste the following code into the request body:
 
 ```
 {
@@ -52,10 +52,10 @@ Na aba `Body` selecione o tipo `raw` e arquivo do tipo `JSON`, e cole o seguinte
 }
 ```
 
-Esse código é um exemplo de requisição feita pelo Dialogflow. Vamos verificar se nossa aplicação consegue responde-la.
+This code is an example of a request made by Dialogflow. Let's check if our application can answer it.
 
 ![](resources/img/requisicaoPostman.png)
 
-Verifique a resposta recebida do agente.
+Check the response received from the agent.
 
 ![](resources/img/responsePostman.png)
