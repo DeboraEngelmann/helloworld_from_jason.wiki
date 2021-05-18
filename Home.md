@@ -1,8 +1,8 @@
-# Olá bem-vindo(a) a wiki do Jason + Chatbots!!
+# Hello, welcome to the Jason + Chatbots wiki!!
 
-Na sua direita você encontrará os tópicos abordados por aqui. 
+On your right, you will find the topics covered here.
 
-Você precisará ter instalado em seu computador:
+You will need to have installed on your computer:
 * Git
 * Java 11
 * Eclipse - Oxygen ou superior
@@ -12,4 +12,4 @@ Você precisará ter instalado em seu computador:
 * Docker
 * SDK GCP
 
-> Todos os comandos deste tutorial foram testados no **Ubuntu 20.04**, para outros sistemas operacionais e outras distribuições do Ubuntu podem existir variações no processos descritos nesta wiki.
+> We tested all commands in this tutorial on ** Ubuntu 20.04 **, for other operating systems and other Ubuntu distributions, there may be variations in the processes described in this wiki.
