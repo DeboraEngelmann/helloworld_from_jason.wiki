@@ -1,23 +1,23 @@
-# Criando intenção e configurando fulfillment no Dialogflow
+# Creating intention and configuring fulfillment in Dialogflow
 
-Crie uma nova intenção no seu chatbot Dialogflow, coloque o nome de `Call Jason Agent` crie algumas `Training phrases` como por exemplo:
+Create a new intention in your Dialogflow chatbot, enter the name of `Call Jason Agent` create some `Training phrases` for example:
 
-- Diga oi ao agente Jason
-- Chame o agente Jason
-- Quero falar com o agente Jason
+- Say hello to agent Jason
+- Call Agent Jason
+- I want to speak with Agent Jason
 
-E no ítem `Fulfillment` habilite o webhook. Salve a intenção.
+And in the item `Fulfillment` enable the webhook. Save the intention.
 
 ![](resources/img/callJasonAgenIntention.png)
 
-Selecione a aba `Fulfillment` habilite a opção `Webhook`, cole a URL da aplicação do GCP e salve.
+Select the tab `Fulfillment` enable the option  `Webhook`, paste the URL of the GCP application and save.
 
 ![](resources/img/fulfillment.png)
 
-Agora podemos utilizar uma das frases de trinamento cadastradas na nossa intenção para verificar se estamos conseguindo contato com nosso agente Jason.
+Now, we can use one of the training phrases registered in our intention to check if we are getting in contact with our agent Jason.
 
 ![](resources/img/chamandoAgenteJason.png)
 
-#### Links Úteis:
+#### Useful links:
 - https://cloud.google.com/dialogflow/docs/quick/fulfillment
 - https://cloud.google.com/dialogflow/docs/fulfillment-overview
