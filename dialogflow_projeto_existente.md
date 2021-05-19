@@ -1,22 +1,22 @@
-# Incluindo a integração no seu projeto JaCaMo existente
+# Including the integration in your JaCaMo project
 
-Se ainda não tiver uma, crie uma pasta `lib` na raiz do seu projeto.
+If you don't already have one, create a `lib` folder at the root of your project.
 
 ![](resources/img/newPath.png)
 
 ![](resources/img/folderLib.png)
 
-Baixe esse arquivo [Models.jar](https://github.com/DeboraEngelmann/helloworld_from_jason/blob/master/resources/Models.jar) e salve na pasta `lib`.
+Download this file [Models.jar](https://github.com/DeboraEngelmann/helloworld_from_jason/blob/master/resources/Models.jar) and save it in the folder `lib`.
 
-Clique em cima do arquivo com o botão direito e selecione `Build Path/Add to Build Path`.
+Right-click on the file and select `Build Path/Add to Build Path`.
 
 ![](resources/img/modelsToBuildPath.png)
 
-Crie um novo arquivo na raiz do projeto chamado `build.gradle` 
+Create a new file at the root of the project called `build.gradle` 
 
 ![](resources/img/newFile.png)
 
-e adicione nesse arquivo o seguinte código:
+and add the following code to this file:
 
 ```
 plugins {
@@ -90,48 +90,48 @@ sourceSets {
 
 ```
 
-Substitua `<yourJcmFile>.jcm` pelo nome do seu arquivo `.jcm`.  
-Agora, clique no projeto com o botão direito e selecione `Configure/Add Gradle Nature` para que o eclipse entenda que precisa importar as classes do gradle.  
-Ele pode levar algum tempo para sincronizar.
+Replace `<yourJcmFile>.jcm` by the name of your file `.jcm`.  
+Now, right-click on the project and select `Configure / Add Gradle Nature` so that the eclipse understands that it needs to import the Gradle classes.
+It may take some time to synchronize.
 
 ![](resources/img/addGradleNature.png)
 
-Em `env` crie um novo pacote com o nome `br.pucrs.smart`
+In `env` create a new package with the name `br.pucrs.smart`
 
 ![](resources/img/newPackage.png)
 
-Baixe as classes a seguir e coloque no pacote recém criado:
+Download the following classes and place them in the newly created package:
 
-**Ao invés de baixar uma classe por vez, você pode baixar todas as classes citadas a seguir compactadas neste arquivo [classes.zip](https://github.com/DeboraEngelmann/helloworld_from_jason/blob/master/resources/classes.zip) e descompactá-lo para obter as classes transferindo-as para a pasta `br/pucrs/smart`**
+**Instead of downloading one class at a time, you can download all the classes mentioned below compressed in this file [classes.zip](https://github.com/DeboraEngelmann/helloworld_from_jason/blob/master/resources/classes.zip) and unzip it to get the classes by transferring them to the folder `br/pucrs/smart`**
 
 - [IntegrationArtifact.java](https://github.com/DeboraEngelmann/helloworld_from_jason/blob/master/env/br/pucrs/smart/IntegrationArtifact.java)
 - [RestAppConfig.java](https://github.com/DeboraEngelmann/helloworld_from_jason/blob/master/env/br/pucrs/smart/RestAppConfig.java)
 - [RestArtifact.java](https://github.com/DeboraEngelmann/helloworld_from_jason/blob/master/env/br/pucrs/smart/RestArtifact.java)
 - [RestImpl.java](https://github.com/DeboraEngelmann/helloworld_from_jason/blob/master/env/br/pucrs/smart/RestImpl.java)
 
-Crie em `env` um novo pacote com o nome `br.pucrs.smart.interfaces`, baixe a classe a seguir e coloque-a dentro dele.
+Create in `env` a new package with the name `br.pucrs.smart.interfaces`, download the following class, and place it inside it.
 
 - [IAgent.java](https://github.com/DeboraEngelmann/helloworld_from_jason/blob/master/env/br/pucrs/smart/interfaces/IAgent.java)
 
-Crie um agente Jason para se comunicar com o Dialogflow e coloque nele o código a seguir:
+Create a Jason agent to communicate with Dialogflow and put the following code in it:
 
 ```
 +request(Req)
 	:true
 <-
-	.print("Recebido request ",Req," do Dialog");
+	.print("Request received ",Req," from dialog");
 	!responder(Req);
 	.
 	
 +!responder(Req)
 	: (Req == "Call Jason Agent")
 <-
-	reply("Olá, eu sou seu agente Jason, em que posso lhe ajudar?");
+	reply("Hello, I am your agent Jason, can I help you?");
 	.
 +!responder(Req)
 	: true
 <-
-	reply("Desculpe, não reconheço essa intenção");
+	reply("Sorry, I do not recognize this intention");
 	.
 	
 +!hello
@@ -144,7 +144,7 @@ Crie um agente Jason para se comunicar com o Dialogflow e coloque nele o código
 { include("$jacamoJar/templates/common-moise.asl") }
 ```
 
-Inclua o seu novo agente, o artefato de comunicação e o server no seu arquivo `.jcm`
+Include your new agent, communication artifact, and server in your file `.jcm`
 
 ex.
 ```
@@ -163,12 +163,12 @@ ex.
 ![](resources/img/jcmFile.png)
 
 
-Para rodar o projeto, abra a pasta do projeto no terminal e digite o comando `gradle build` (isso pode levar algum tempo) em seguida rode o comando `gradle run`.
+To run the project, open the project folder in the terminal and type the command `gradle build` (this may take some time) then run the command `gradle run`.
 
 ![](resources/img/terminal.png)
 
-Caso queira criar imagens Docker apartir dessa aplicação crie na raiz do projeto um novo arquivo chamado `Dockerfile` e coloque nele o código a seguir.  
-**O processo para a criação da imagem é o mesmo que consta em [Criando imagem Docker](#criando-imagem-docker)**
+If you want to create Docker images from that application, create a new file at the root of the project called `Dockerfile` and put the following code in it.  
+**The process for creating the image is the same as in [Criando imagem Docker](#criando-imagem-docker)**
 
 ```
 FROM alpine
