@@ -43,7 +43,7 @@ The container we just loaded will be listed.
 Now, it will be necessary to initialize the image that we have just created in a new container. To do this, access the menu `Cloud Run`.  
 ![](resources/img/menuCloudRun.png)
 
-Click on `Criar Serviço`.
+Click on `Create Service`.
 
 ![](resources/img/criarServico.png)
 
