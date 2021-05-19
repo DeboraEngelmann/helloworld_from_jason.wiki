@@ -168,7 +168,7 @@ To run the project, open the project folder in the terminal and type the command
 ![](resources/img/terminal.png)
 
 If you want to create Docker images from that application, create a new file at the root of the project called `Dockerfile` and put the following code in it.  
-**The process for creating the image is the same as in [Criando imagem Docker](#criando-imagem-docker)**
+**The process for creating the image is the same as in [Creating Docker image](#criando-imagem-docker)**
 
 ```
 FROM alpine
