@@ -1,71 +1,71 @@
-# Configurando projeto GCP e subindo aplicação
+# Configuring GCP project and uploading application
 
-Para instalar o SDK, adicione a URI da distribuição do Cloud SDK como um package source.  
+To install the SDK, add the URI of the Cloud SDK distribution as a package source. 
 ```
 echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] http://packages.cloud.google.com/apt cloud-sdk main" | sudo tee -a /etc/apt/sources.list.d/google-cloud-sdk.list
 ```
-Importe a chave pública do Google Cloud Platform.  
+Import the Google Cloud Platform public key.  
 ```
 curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key --keyring /usr/share/keyrings/cloud.google.gpg add -
 ```
-Atualize o package list e instale o Cloud SDK.  
+Update the package list and install the Cloud SDK.  
 ```
 sudo apt-get update && sudo apt-get install google-cloud-sdk  
 ```
-Para iniciar o SDK execute o seguinte comando.
+To start the SDK, run the following command.
 ```
 gcloud init
 ```
 ![](resources/img/gcloudinit.png)
 
-Siga as instruções para selecionar um projeto já criado ou criar um novo projeto.
+Follow the instructions to select an already created project or create a new project.
 
-Para configurar o Docker para usar o GCloud rode o comando a seguir.  
+To configure Docker to use GCloud, run the following command. 
 ```
 gcloud auth configure-docker
 ```
-O comando abaixo serve para adicionar uma tag á imagem que acabamos de criar e definir a URL para onde vamos envia-la.  
+The command below is used to add a tag to the image we just created and define the URL where we will send it to. 
 ```
 docker tag chatbot-integration gcr.io/<YourProjectId>/chatbot-integration
 ```
-Para subir a imagem para o GCP use o comando a seguir.  
+To upload the image to the GCP use the following command. 
 ```
 docker push gcr.io/<YourProjectId>/chatbot-integration
 ```
 
-Acesse https://console.cloud.google.com/ (confira se o projeto está selecionado corretamente). No menú lateral selecione a opção `Container Registry`.
+Access https://console.cloud.google.com/ (make sure the project is selected correctly). In the side menu select the option `Container Registry`.
 
 ![](resources/img/containerRegistry.png)
 
-Será listado o container que acabamos de subir.  
+The container we just loaded will be listed.  
 ![](resources/img/containersList.png)
 
-Agora, será necessário inicializar a imagem que acabamos de criar em um novo container. Para isso, acesse o mení `Cloud Run`.  
+Now, it will be necessary to initialize the image that we have just created in a new container. To do this, access the menu `Cloud Run`.  
 ![](resources/img/menuCloudRun.png)
 
-Clique em `Criar Serviço`.
+Click on `Criar Serviço`.
 
 ![](resources/img/criarServico.png)
 
-Dê um nome para o serviço, marque a opção `Permitir invocações não autenticadas` e clique em `Próxima`.
+Name the service, check the option `Allow unauthenticated invocations`, and click `Next`.
 
 ![](resources/img/servicoTela1.png)
 
-Clique em `Selecionar` e procure a imagem que subimos.
+click in `Select` and look for the image we upload.
 
 ![](resources/img/servicoTela2.png)
 
-Clique em `Mostrar configurações Avançadas` e altere a quantidade de `Memória alocada` para 512MB e clique em `Criar`.
+Click on `Show advanced settings` and change the amount of `Allocated memory` to 512MB and click `Create`.
 
 ![](resources/img/servicoTela3.png)
 
-Na tela seguinte quando a flag que indica o status estiver verde, a URL também estará disponível para ser copiada.
+On the next screen, when the flag indicating the status is green, the URL will also be available to be copied.
 
 ![](resources/img/servicoTela4.png)
 
-Voce pode utilizar o endereço da URL para fazer o teste com o Postman da mesma forma que foi feito anteriormente.
+You can use the URL address to test with Postman in the same way as before.
 
-#### Links Úteis:
+#### Useful links:
 - https://cloud.google.com/sdk/docs/quickstart-debian-ubuntu
 - https://cloud.google.com/run/docs/using-gcp-services?hl=pt-BR
 - https://cloud.google.com/run/docs/testing/local?hl=pt-BR
